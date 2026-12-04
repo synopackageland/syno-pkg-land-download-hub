@@ -1,0 +1,99 @@
+{
+  "package": "SynoPkgGopeed",
+  "previousVersion": "0.2.2-0116",
+  "version": "0.2.2-0117",
+  "upstream": "1.9.3",
+  "cli": "0.54.20",
+  "sdk": "0.53.52",
+  "ui": "0.25.30",
+  "templates": "0.42.1",
+  "goToolchain": "go1.26.10",
+  "searchHelperGoToolchain": "go1.27.3",
+  "architectures": [
+    "x86_64",
+    "aarch64"
+  ],
+  "artifacts": [
+    {
+      "name": "SynoPkgGopeed-0.2.2-0117-x86_64.spk",
+      "sha256": "bce0945e3bb203d93560b6b5b780aed5ddd09cfdae80ad57c7ab05d84d5a4f21",
+      "size": 72349696
+    },
+    {
+      "name": "SynoPkgGopeed-0.2.2-0117-aarch64.spk",
+      "sha256": "3f0d7434c1f018d3a28968bd1ac18e4d5ddcfbd4e797bff9f493e13ff71bf66f",
+      "size": 68660736
+    }
+  ],
+  "fix": "The installation wizard uses activate_v2 to load the delegated shared folder list. Loading, failed, and empty lists have distinct feedback.",
+  "validation": {
+    "check": {
+      "passed": true,
+      "warnings": []
+    },
+    "build": "passed",
+    "inspect": {
+      "x86_64": {
+        "dsmOk": true,
+        "findings": []
+      },
+      "aarch64": {
+        "dsmOk": true,
+        "findings": []
+      }
+    },
+    "wizard": {
+      "field": "delegate_share",
+      "hook": "activate_v2",
+      "architectures": {
+        "x86_64": {
+          "staticFiles": 9,
+          "dynamicFiles": 9,
+          "dynamicVariants": 18
+        },
+        "aarch64": {
+          "staticFiles": 9,
+          "dynamicFiles": 9,
+          "dynamicVariants": 18
+        }
+      }
+    },
+    "publicScan": {
+      "status": "passed",
+      "scope": [
+        "packaging repository",
+        "decoded SPK members and binary strings"
+      ],
+      "externalDenylist": true,
+      "npmRegistry": "https://registry.npmjs.org/",
+      "packagingFindings": 0,
+      "spks": {
+        "x86_64": {
+          "members": {
+            "outer": 52,
+            "payload": 115
+          },
+          "reviewedFalsePositives": 13,
+          "findings": 0
+        },
+        "aarch64": {
+          "members": {
+            "outer": 52,
+            "payload": 115
+          },
+          "reviewedFalsePositives": 13,
+          "findings": 0
+        }
+      },
+      "review": "Every flagged member matched the previous release byte for byte. The matches were DSM portal filenames, executor portal strings, and standard private network ranges in the official Gopeed binaries."
+    },
+    "tests": {
+      "frozenPnpmInstall": "passed",
+      "dependencyLockIntegrity": "passed",
+      "ctlGenerateCheck": "passed",
+      "goBuild": "passed",
+      "frontendTypecheckAndBuild": "passed"
+    },
+    "nasTested": false
+  }
+}

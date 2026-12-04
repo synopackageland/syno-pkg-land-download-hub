@@ -4,7 +4,7 @@
   "payload": {
     "package": {
       "id": "SynoPkgGopeed",
-      "version": "0.2.2-0116",
+      "version": "0.2.2-0117",
       "displayName": "Download Hub"
     },
     "aliases": [
@@ -13921,5 +13921,5 @@
       }
     }
   },
-  "sha256": "fdde71e7f0827950b6c5d29f4a516aa07d7c1c7f8b540b9bf14955ac1d43dbc2"
+  "sha256": "baf56f10e08e7fb44b924b7596d30d957829343b8117db36e82fb961f3eb0978"
 }

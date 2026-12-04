@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.2-0117 — Shared folder selection on older DSM versions
+
+- en: Fix the shared folder list in the installation wizard on DSM versions before 7.2.2
+- zh-TW: 修正 DSM 7.2.2 以前版本的安裝精靈中共用資料夾清單無法載入的問題
+- zh-CN: 修复 DSM 7.2.2 之前版本的安装向导中共享文件夹列表无法加载的问题
+- ja: DSM 7.2.2 より前のバージョンで、インストールウィザードの共有フォルダ一覧が読み込まれない問題を修正
+- ko: DSM 7.2.2 이전 버전에서 설치 마법사의 공유 폴더 목록을 불러오지 못하는 문제 수정
+- de: Behebt einen Fehler beim Laden der Liste freigegebener Ordner im Installationsassistenten unter DSM vor 7.2.2
+- fr: Corrige le chargement de la liste des dossiers partagés dans l’assistant d’installation sur les versions de DSM antérieures à 7.2.2
+- es: Corrige un problema al cargar la lista de carpetas compartidas en el asistente de instalación en versiones de DSM anteriores a la 7.2.2
+- it: Corregge un problema di caricamento dell’elenco delle cartelle condivise nella procedura guidata di installazione nelle versioni di DSM precedenti alla 7.2.2
+
 ## 0.2.2-0116 — Updated UI kit and SDK
 
 - Updated to the latest UI kit and SDK; features are unchanged
