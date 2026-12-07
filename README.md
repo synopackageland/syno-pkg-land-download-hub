@@ -31,6 +31,20 @@ The API enforces ownership and administrator permissions. The daemon prepares
 and runs tasks in the background; the SDK executor publishes staged files using
 the destination owner's DSM identity. Saved status requires a committed receipt.
 
+## Known limitations
+
+- **Engine DNS lookups and redirects:** Any signed-in DSM user allowed to use
+  Download Hub can submit a download URL whose DNS name resolves to, or whose
+  server redirects to, loopback (`127.0.0.1`) or an address on the NAS's LAN.
+  Download Hub checks only literal hostnames and IP addresses before handing a
+  URL to the Gopeed engine; the engine makes its own DNS lookups and follows
+  redirects directly, saving the HTTP response to the user's download folder.
+  Only grant Download Hub access to trusted users (in DSM **Control Panel →
+  Privileges → Application Privileges**), and use DSM's **Firewall** to
+  restrict access to local or LAN HTTP services. See
+  [settings and runtime boundaries](docs/settings-inventory.md#known-limitations)
+  for details.
+
 ## Setup and development
 
 Install Node.js compatible with the pinned dependencies, pnpm from the

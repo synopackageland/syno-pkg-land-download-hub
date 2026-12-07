@@ -68,6 +68,8 @@ These checks cannot control the later DNS lookups, redirects, metadata-provided
 web seeds or peer sockets opened by Gopeed itself. The engine and yt-dlp still
 own their outbound connections; their traffic is not covered by the App HTTP
 transport. Extensions run in Gopeed's own runtime and are not a network sandbox.
+See [known limitations](settings-inventory.md#known-limitations) for the admin
+boundary and DSM Application Privileges / firewall guidance.
 
 ## BT resolve, selection and ownership
 
