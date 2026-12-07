@@ -58,6 +58,20 @@ Extensions run in Gopeed's shared runtime with engine-wide settings; an
 administrator must explicitly trust and enable them. Returned file requests are
 checked, but Gopeed and its extensions are not a hostile-tenant network sandbox.
 
+### Known limitations
+
+- **Engine DNS lookups and HTTP redirects (loopback and LAN reach):** Any user
+  allowed to use Download Hub (administrators, and non-admin users authorized in
+  DSM **Application Privileges**) can submit a download URL whose DNS name
+  resolves to, or whose remote server redirects to, loopback (`127.0.0.1`) or an
+  address on the NAS's LAN. Pre-submission URL checks in
+  [network_policy.go](../backend/internal/gopeed/network_policy.go) inspect only
+  literal hostnames and IP addresses; the Gopeed engine performs its own DNS
+  resolution and follows redirects directly, saving the HTTP response into the
+  user's download folder. Only grant Download Hub to trusted users via **Control
+  Panel → Privileges → Application Privileges**, and use DSM's **Firewall** to
+  restrict access to HTTP services on the NAS or LAN.
+
 The mobile shell accepts links and torrent files into a draft that the user must
 confirm. Repeated shares join the open draft without replacing edits. Saving a
 finished file to a phone uses File Station in the current DSM session; multi-file

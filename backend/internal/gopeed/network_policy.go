@@ -11,7 +11,10 @@ import (
 
 // The pinned SDK has no public outbound HTTP policy. Keep the App's fetches
 // pinned to the addresses just checked, with no proxy or second DNS lookup.
-// This transport does not govern sockets opened by external download engines.
+// This transport does not govern sockets opened by external download engines;
+// download URL admission only checks literal hosts and IPs via publicHostname,
+// so DNS resolution or redirects to loopback/LAN remain a documented limitation
+// (see README.md#known-limitations and docs/settings-inventory.md#known-limitations).
 var nonPublicRanges = func() []*net.IPNet {
 	var out []*net.IPNet
 	for _, cidr := range []string{"0.0.0.0/8", "100.64.0.0/10", "192.0.0.0/24", "198.18.0.0/15", "240.0.0.0/4", "64:ff9b::/96", "64:ff9b:1::/48", "2002::/16", "2001::/32"} {
