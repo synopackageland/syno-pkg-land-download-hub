@@ -26,7 +26,7 @@ class SDKMigrationTests(unittest.TestCase):
 
     def test_sdk_comes_from_the_public_registries(self):
         # Published packages retain exact lockfile pins; CLI and UI follow patch releases.
-        for directory, package, version in [(ROOT, '@synopackageland/sdk', '0.53.52'), (ROOT, '@synopackageland/app', '0.53.52'), (ROOT, '@synopackageland/cli', '0.54.6'), (ROOT, '@synopackageland/templates', '0.42.1'), (ROOT/'frontend', '@synopackageland/sdk', '0.53.52'), (ROOT/'frontend', '@synopackageland/ui', '0.25.30')]:
+        for directory, package, version in [(ROOT, '@synopackageland/sdk', '0.53.52'), (ROOT, '@synopackageland/app', '0.53.52'), (ROOT, '@synopackageland/cli', '0.54.6'), (ROOT, '@synopackageland/templates', '0.42.1'), (ROOT/'frontend', '@synopackageland/sdk', '0.53.52'), (ROOT/'frontend', '@synopackageland/ui', '0.25.62')]:
             manifest = json.loads((directory/'package.json').read_text())
             lock = project_lock(directory/'pnpm-lock.yaml')
             declared = dict(manifest.get('dependencies', {}), **manifest.get('devDependencies', {}))

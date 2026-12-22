@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.2-0118 — Phone pages keep their own title and buttons
+
+- en: On a phone, each page now shows its own title, buttons and floating button, and a page kept in the background no longer takes over the height or the top bar of the page you are on
+- zh-TW: 在手機上，每個頁面現在都顯示自己的標題、按鈕和浮動按鈕，留在背景的頁面不再佔用目前頁面的高度或頂端列
+- zh-CN: 在手机上，每个页面现在都显示自己的标题、按钮和悬浮按钮，保留在后台的页面不再占用当前页面的高度或顶部栏
+- ja: スマートフォンで、各ページに自分のタイトル、ボタン、フローティングボタンが表示されるようになり、バックグラウンドに残っているページが表示中のページの高さや上部バーを占有しなくなりました
+- ko: 휴대폰에서 각 페이지가 자신의 제목, 버튼, 플로팅 버튼을 표시하며, 백그라운드에 남아 있는 페이지가 현재 페이지의 높이나 상단 바를 차지하지 않습니다
+- de: Auf dem Smartphone zeigt jede Seite jetzt ihren eigenen Titel, ihre eigenen Schaltflächen und ihre eigene schwebende Schaltfläche; eine im Hintergrund gehaltene Seite übernimmt nicht mehr die Höhe oder die obere Leiste der aktuellen Seite
+- fr: Sur téléphone, chaque page affiche désormais son propre titre, ses boutons et son bouton flottant, et une page gardée en arrière-plan ne prend plus la hauteur ni la barre supérieure de la page affichée
+- es: En el teléfono, cada página muestra ahora su propio título, sus botones y su botón flotante, y una página que sigue en segundo plano ya no ocupa la altura ni la barra superior de la página que estás viendo
+- it: Sul telefono ogni pagina mostra ora il proprio titolo, i propri pulsanti e il proprio pulsante flottante, e una pagina tenuta in secondo piano non occupa più l'altezza né la barra superiore della pagina in uso
+
 ## 0.2.2-0117 — Shared folder selection on older DSM versions
 
 - en: Fix the shared folder list in the installation wizard on DSM versions before 7.2.2

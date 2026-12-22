@@ -2,4 +2,4 @@ allowBuilds:
   esbuild: true
 minimumReleaseAgeExclude:
   - '@synopackageland/sdk@0.53.52'
-  - '@synopackageland/ui@0.25.30'
+  - '@synopackageland/ui@0.25.62'
