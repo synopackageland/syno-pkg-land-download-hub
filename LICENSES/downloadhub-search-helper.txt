@@ -1,0 +1,5 @@
+downloadhub-search-helper
+
+The Go module downloadhub-search-helper (search-helper/ in the source) is part
+of Download Hub itself and is licensed under GPL-3.0-or-later, like the rest of
+Download Hub. The full GPL text is in LICENSES/APP.txt in this package.

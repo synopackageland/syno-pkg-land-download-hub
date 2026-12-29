@@ -1,5 +1,57 @@
 # Changelog
 
+## 0.2.2-0119 — Chinese texts say 您, an idle NAS wakes less
+
+- en: Traditional and Simplified Chinese texts now address you with 您, as DSM does
+- zh-TW: 繁體中文與簡體中文的文字現在與 DSM 一樣以「您」稱呼
+- zh-CN: 繁体中文和简体中文的文字现在与 DSM 一样以“您”称呼
+- ja: 繁体字中国語と簡体字中国語のテキストで、DSM と同じく敬称「您」を使うようになりました
+- ko: 번체 및 간체 중국어 텍스트가 이제 DSM처럼 존칭 您을 사용합니다
+- de: Texte in traditionellem und vereinfachtem Chinesisch verwenden jetzt wie DSM die höfliche Anrede 您
+- fr: Les textes en chinois traditionnel et simplifié utilisent désormais la forme de politesse 您, comme DSM
+- es: Los textos en chino tradicional y simplificado usan ahora la forma de cortesía 您, como DSM
+- it: I testi in cinese tradizionale e semplificato usano ora la forma di cortesia 您, come DSM
+
+- en: An account that may not use Download Hub now sees at once why, in its DSM language, with Back to DSM and Sign in with another account
+- zh-TW: 無權使用 Download Hub 的帳號現在會立即以其 DSM 語言看到原因，並可選擇「回到 DSM」或「用其他帳號登入」
+- zh-CN: 无权使用 Download Hub 的账号现在会立即以其 DSM 语言看到原因，并可选择“返回 DSM”或“用其他账号登录”
+- ja: Download Hub を使用できないアカウントには、その理由がすぐにその DSM の言語で表示され、「DSM に戻る」と「別のアカウントでサインイン」を選べるようになりました
+- ko: Download Hub를 사용할 수 없는 계정은 이제 그 이유를 해당 DSM 언어로 바로 확인하고 'DSM으로 돌아가기'와 '다른 계정으로 로그인'을 선택할 수 있습니다
+- de: Ein Konto, das Download Hub nicht verwenden darf, sieht jetzt sofort in seiner DSM-Sprache, warum, mit „Zurück zu DSM“ und „Mit einem anderen Konto anmelden“
+- fr: Un compte qui n'a pas le droit d'utiliser Download Hub voit désormais tout de suite pourquoi, dans sa langue DSM, avec « Retour à DSM » et « Se connecter avec un autre compte »
+- es: Una cuenta que no puede usar Download Hub ve ahora al instante el motivo, en su idioma de DSM, con «Volver a DSM» e «Iniciar sesión con otra cuenta»
+- it: Un account che non può usare Download Hub vede ora subito il motivo, nella sua lingua DSM, con «Torna a DSM» e «Accedi con un altro account»
+
+- en: Right after a first installation, an administrator can approve Download Hub at once, and an approval form that is open keeps what was typed
+- zh-TW: 首次安裝後，管理員可以立即核准 Download Hub，已開啟的核准表單也會保留已輸入的內容
+- zh-CN: 首次安装后，管理员可以立即批准 Download Hub，已打开的批准表单也会保留已输入的内容
+- ja: 初回インストール直後から管理者が Download Hub をすぐに承認できるようになり、開いている承認フォームは入力内容を保持します
+- ko: 처음 설치한 직후에도 관리자가 Download Hub를 바로 승인할 수 있으며, 열려 있는 승인 양식은 입력한 내용을 유지합니다
+- de: Direkt nach einer Erstinstallation kann ein Administrator Download Hub sofort genehmigen, und ein geöffnetes Genehmigungsformular behält die Eingaben
+- fr: Juste après une première installation, un administrateur peut approuver Download Hub tout de suite, et un formulaire d'approbation ouvert garde ce qui a été saisi
+- es: Justo después de una primera instalación, un administrador puede aprobar Download Hub al instante, y un formulario de aprobación abierto conserva lo escrito
+- it: Subito dopo una prima installazione un amministratore può approvare Download Hub immediatamente, e un modulo di approvazione aperto conserva quanto digitato
+
+- en: Download Hub no longer wakes an idle NAS several times a second
+- zh-TW: Download Hub 閒置時不再每秒多次喚醒 NAS
+- zh-CN: Download Hub 空闲时不再每秒多次唤醒 NAS
+- ja: Download Hub はアイドル中の NAS を 1 秒に何度も起こさなくなりました
+- ko: Download Hub가 유휴 상태의 NAS를 1초에 여러 번 깨우지 않습니다
+- de: Download Hub weckt ein ruhendes NAS nicht mehr mehrmals pro Sekunde
+- fr: Download Hub ne réveille plus un NAS inactif plusieurs fois par seconde
+- es: Download Hub ya no despierta un NAS inactivo varias veces por segundo
+- it: Download Hub non risveglia più un NAS inattivo più volte al secondo
+
+- en: Badges, switches and checkboxes now line up with the text beside them, and a long badge is cut to fit with its full text on hover
+- zh-TW: 標籤、開關和核取方塊現在與旁邊的文字對齊，過長的標籤會截斷，滑鼠移過時顯示完整文字
+- zh-CN: 标签、开关和复选框现在与旁边的文字对齐，过长的标签会被截断，鼠标悬停时显示完整文字
+- ja: バッジ、スイッチ、チェックボックスが隣のテキストと揃うようになり、長いバッジは省略され、ポインターを合わせると全文が表示されます
+- ko: 배지, 스위치, 체크박스가 옆의 텍스트와 나란히 정렬되며, 긴 배지는 잘려서 표시되고 마우스를 올리면 전체 텍스트가 나타납니다
+- de: Badges, Schalter und Kontrollkästchen stehen jetzt auf einer Linie mit dem Text daneben, und ein langes Badge wird gekürzt und zeigt beim Darüberfahren den ganzen Text
+- fr: Les badges, interrupteurs et cases à cocher s'alignent désormais sur le texte voisin, et un badge long est raccourci et affiche son texte complet au survol
+- es: Las insignias, los interruptores y las casillas se alinean ahora con el texto de al lado, y una insignia larga se recorta y muestra su texto completo al pasar el puntero
+- it: Badge, interruttori e caselle di controllo sono ora allineati al testo accanto, e un badge lungo viene troncato e mostra il testo completo al passaggio del puntatore
+
 ## 0.2.2-0118 — Phone pages keep their own title and buttons
 
 - en: On a phone, each page now shows its own title, buttons and floating button, and a page kept in the background no longer takes over the height or the top bar of the page you are on
