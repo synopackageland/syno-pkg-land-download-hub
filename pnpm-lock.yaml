@@ -176,8 +176,8 @@ importers:
         specifier: 0.53.97
         version: 0.53.97
       '@synopackageland/cli':
-        specifier: ~0.54.47
-        version: 0.54.47(@ai-sdk/openai@4.0.91(zod@4.6.7))(@e2e-dev/web@0.14.0(e2e@0.19.0(@ai-sdk/openai@4.0.91(zod@4.6.7))(ai@7.0.137(zod@4.6.7))))(ai@7.0.137(zod@4.6.7))(e2e@0.19.0(@ai-sdk/openai@4.0.91(zod@4.6.7))(ai@7.0.137(zod@4.6.7)))
+        specifier: ~0.54.48
+        version: 0.54.48(@ai-sdk/openai@4.0.91(zod@4.6.7))(@e2e-dev/web@0.14.0(e2e@0.19.0(@ai-sdk/openai@4.0.91(zod@4.6.7))(ai@7.0.137(zod@4.6.7))))(ai@7.0.137(zod@4.6.7))(e2e@0.19.0(@ai-sdk/openai@4.0.91(zod@4.6.7))(ai@7.0.137(zod@4.6.7)))
       '@synopackageland/sdk':
         specifier: 0.53.97
         version: 0.53.97(vue@3.5.45)
@@ -883,8 +883,8 @@ packages:
     resolution: {integrity: sha512-/5uxNKoVH41RIeLxuPEpDB2CyxczhTNSYeKrHB5qOjDo4mnrq2d1GOnqLsvjonkwDV/xC27xKKbSubdvqcm4TQ==}
     engines: {node: '>=22'}
 
-  '@synopackageland/cli@0.54.47':
-    resolution: {integrity: sha512-DAcCkSJI/DyYDBOTyFul1hL3WTJ0FFx07N7Fsq1yBjZhbT9Y4YUdDIoqJ6JZDSYPnpvVwBKclxIs2YdDAzYIwQ==}
+  '@synopackageland/cli@0.54.48':
+    resolution: {integrity: sha512-ieuyJarGMPCG3zM9XkZuh5tG+MdI91oTfljKW1dO3Sq6gp05LmG9VZ04WKeCCyFAPV00wQkYQddlJAM5DdqwSw==}
     engines: {node: '>=22.12'}
     hasBin: true
     peerDependencies:
@@ -1603,7 +1603,7 @@ snapshots:
 
   '@synopackageland/app@0.53.97': {}
 
-  '@synopackageland/cli@0.54.47(@ai-sdk/openai@4.0.91(zod@4.6.7))(@e2e-dev/web@0.14.0(e2e@0.19.0(@ai-sdk/openai@4.0.91(zod@4.6.7))(ai@7.0.137(zod@4.6.7))))(ai@7.0.137(zod@4.6.7))(e2e@0.19.0(@ai-sdk/openai@4.0.91(zod@4.6.7))(ai@7.0.137(zod@4.6.7)))':
+  '@synopackageland/cli@0.54.48(@ai-sdk/openai@4.0.91(zod@4.6.7))(@e2e-dev/web@0.14.0(e2e@0.19.0(@ai-sdk/openai@4.0.91(zod@4.6.7))(ai@7.0.137(zod@4.6.7))))(ai@7.0.137(zod@4.6.7))(e2e@0.19.0(@ai-sdk/openai@4.0.91(zod@4.6.7))(ai@7.0.137(zod@4.6.7)))':
     dependencies:
       '@napi-rs/keyring': 2.1.1
       '@synopackageland/templates': 0.44.6

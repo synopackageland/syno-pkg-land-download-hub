@@ -3,6 +3,6 @@ allowBuilds:
   koffi: true
 minimumReleaseAgeExclude:
   - '@synopackageland/app@0.53.97'
-  - '@synopackageland/cli@0.54.47'
+  - '@synopackageland/cli@0.54.48'
   - '@synopackageland/sdk@0.53.97'
   - '@synopackageland/templates@0.44.6'
