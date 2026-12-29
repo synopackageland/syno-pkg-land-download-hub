@@ -43,6 +43,15 @@ class DisplayNameTests(unittest.TestCase):
                 for key in APP_NAME_KEYS:
                     self.assertIn(NAMES[lang], messages[key], key)
 
+    def test_chinese_messages_address_the_user_with_nin(self):
+        # DSM says 您; 你 does not appear in zh-TW or zh-CN.
+        for lang in ('zh-TW', 'zh-CN'):
+            with self.subTest(lang=lang):
+                for key, text in json.loads((ROOT / 'i18n/messages' / f'{lang}.json').read_text()).items():
+                    self.assertNotIn('你', text, key)
+        glossary = json.loads((ROOT / 'i18n/glossary.json').read_text())
+        self.assertNotIn('你', json.dumps(glossary, ensure_ascii=False))
+
     def test_the_full_page_comes_from_the_cli_application_portal(self):
         # The CLI's DSM window opens the App full page with its user, icon and
         # name; the package carries no page of its own that rebuilds ctx.
