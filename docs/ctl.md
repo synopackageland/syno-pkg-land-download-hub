@@ -1,11 +1,12 @@
 # Download Hub operation registry
 
-Requires CLI 0.48.0, SDK/App 0.49.2 and templates 0.39.1. The aliases remain
-`gopeed` and `download-hub`; the package ID remains `SynoPkgGopeed`.
+Requires CLI 0.55.0 or later. Use `synopkglandapp` with the package ID
+`SynoPkgGopeed` or either alias, `gopeed` and `download-hub`.
 
 Edit [operations.json](../operations.json), then run `pnpm run ctl:generate`.
+See `synopkgland skill show app-commands` for guidance on declaring commands.
 Commit the generated permissions, runtime registry and `generated/` artifacts.
-`pnpm run check` and the build run `ctl generate --check` to refuse drift.
+`pnpm run check` and the build run `synopkgland generate --check` to refuse drift.
 The CGI uses `api.NewServerWithOperations` to require exact handler, registry
 and permission equality, including hidden methods and enabled SDK capabilities.
 
@@ -14,11 +15,13 @@ The complete command reference is generated in
 [ctl.json](../generated/ctl.json); AI tools are in
 [tools.json](../generated/tools.json). Do not maintain another command list.
 
-Discover the installed package and obtain the normal description approval before
-executing commands. DSM sign-in, Application Privileges, administrator checks and
+Use `synopkglandapp host` to configure a host and `synopkglandapp list` to discover
+the installed package. See `synopkglandapp download-hub --help` for commands and
+`synopkglandapp skill` for operating guidance. Obtain the normal description
+approval before executing commands. DSM sign-in, Application Privileges, administrator checks and
 username/UID ownership still apply. The registry grants no resource authority.
 
-AI reads use `read`. Every exposed mutation uses `draft`: `ctl tool` runs only its
+AI reads use `read`. Every exposed mutation uses `draft`: `synopkglandapp tool` runs only its
 non-mutating preview and returns a plan. A preview describes the registered effect;
 it does not simulate an engine action, verify a live grant, or promise that a
 resource is available. It echoes no private input. Execution checks remain with
@@ -30,6 +33,7 @@ bounded two-minute observation window. `--no-wait` returns promptly and retains
 the complete admission record, including `outcome: busy` and the original job ID.
 A busy record belongs to earlier work; it does not accept new search input.
 The CLI's outer `accepted` wrapper is transport metadata, not proof of a new job.
+The generated AI tool schemas describe the completed search or source probe result.
 A timeout does not prove failure or cancellation. Page reads preserve partial
 results and owner-bound result IDs. Downloads keep immediate admission with
 `completion: not_checked`; preparation, engine completion and committed saving

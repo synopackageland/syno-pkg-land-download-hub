@@ -12,7 +12,7 @@ import {operationInput} from '../node_modules/@synopackageland/cli/dist/ctl/inpu
 import {CtlStore} from '../node_modules/@synopackageland/cli/dist/ctl/store.js';
 import {runCtl} from '../node_modules/@synopackageland/cli/dist/ctl/cli.js';
 
-test('compiled routes produce an inspectable descriptor, real ctl list and confirmed plans',async()=>{
+test('compiled routes support App CLI discovery, confirmed plans and job results',async()=>{
  const loaded=loadStandaloneManifest(resolve('.'));assert.equal(loaded.ok,true,JSON.stringify(loaded));
  const built=await buildApiDescription(loaded.manifest,undefined,(command,args,options)=>{
   const r=spawnSync(command,args,{cwd:options.cwd,env:options.env,encoding:'utf8'});
@@ -36,9 +36,11 @@ test('compiled routes produce an inspectable descriptor, real ctl list and confi
   if(path==='/webapi/entry.cgi')return {success:true,data:{total:1,packages:[{id:info.id,version:info.version}]}};
   if(body.method==='synopkgland.describe')return {success:true,data:description};
   business.push(body);
+  const probeJob={id:'probe-job',key:'probe-fixture',operation:'source-test',sourceId:'a'.repeat(32),cancelRequested:false};
   const data=body.method==='search.jobs.start'?{outcome:searchOutcome,job:{id:'existing-job',key:'original-key',state:'running',operation:'search',cancelRequested:false},duplicate:false}
-   :body.method==='search.jobs.status'?{id:'existing-job',key:'original-key',state:'succeeded',operation:'search',cancelRequested:false}
-   :body.method==='search.jobs.result'?{kind:'search',pages:0}
+   :body.method==='search.sources.test.start'?{outcome:'accepted',job:{...probeJob,state:'queued'},duplicate:false}
+   :body.method==='search.jobs.status'?{...(body.params.id===probeJob.id?probeJob:{id:'existing-job',key:'original-key',operation:'search',cancelRequested:false}),state:'succeeded'}
+   :body.method==='search.jobs.result'?(body.params.id===probeJob.id?{kind:'probe',id:probeJob.sourceId,status:'ok',code:''}:{kind:'search',pages:0})
    :body.method==='tasks.delete'?{deleting:true,fileKept:false}
    :body.method==='tasks.delete.preview'?{operation:'tasks.delete',effect:'destructive',confirmationRequired:true,checks:'execution_required'}
    :body.method==='gopeed.plugins.list'?[{identity:'example',name:null,title:null,description:null,version:null,author:null,disabled:null,settings:{token:'synthetic-setting-secret'},repository:null}]
@@ -74,7 +76,10 @@ test('compiled routes produce an inspectable descriptor, real ctl list and confi
   const completed=await run(['gopeed','search','run','--input',searchInput]);
   assert.equal(completed.ok,true,JSON.stringify(completed));assert.deepEqual(completed.data,{kind:'search',pages:0});
   assert.deepEqual(business.slice(-3).map(request=>request.method),['search.jobs.start','search.jobs.status','search.jobs.result']);
-  // CLI 0.48.21 preserves responses; plan/log privacy is checked separately.
+  const probe=await run(['gopeed','search','sources','test','--key','probe-fixture','--id','a'.repeat(32),'--yes']);
+  assert.equal(probe.ok,true,JSON.stringify(probe));assert.deepEqual(probe.data,{kind:'probe',id:'a'.repeat(32),status:'ok',code:''});
+  assert.deepEqual(business.slice(-3).map(request=>request.method),['search.sources.test.start','search.jobs.status','search.jobs.result']);
+  // The CLI preserves responses; plan/log privacy is checked separately.
   const extensions=await run(['gopeed','extensions','list']);assert.equal(extensions.ok,true);
   assert.equal(extensions.data[0].settings.token,'synthetic-setting-secret');
  }finally{process.exitCode=oldExit;rmSync(root,{recursive:true,force:true})}

@@ -2911,269 +2911,44 @@
         "additionalProperties": false
       },
       "outputSchema": {
-        "description": "Actual handler admission, completed SDK job result, or the fixed CLI no-wait wrapper; accepted never proves completion",
         "anyOf": [
           {
             "type": "object",
             "properties": {
-              "outcome": {
-                "type": "string",
-                "enum": [
-                  "accepted",
-                  "existing",
-                  "busy"
-                ]
+              "kind": {
+                "const": "search"
               },
-              "job": {
-                "type": "object",
-                "properties": {
-                  "id": {
-                    "type": "string"
-                  },
-                  "key": {
-                    "type": "string"
-                  },
-                  "operation": {
-                    "type": "string"
-                  },
-                  "sourceId": {
-                    "type": "string"
-                  },
-                  "state": {
-                    "type": "string",
-                    "enum": [
-                      "queued",
-                      "running",
-                      "paused",
-                      "succeeded",
-                      "failed",
-                      "canceled",
-                      "interrupted"
-                    ]
-                  },
-                  "progress": {
-                    "type": "object",
-                    "properties": {
-                      "phase": {
-                        "type": "string"
-                      },
-                      "done": {
-                        "type": "integer"
-                      },
-                      "total": {
-                        "type": "integer"
-                      },
-                      "bytes": {
-                        "type": "integer"
-                      },
-                      "totalBytes": {
-                        "type": "integer"
-                      },
-                      "item": {
-                        "type": "string",
-                        "writeOnly": true
-                      },
-                      "updatedAt": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "done",
-                      "total",
-                      "bytes",
-                      "totalBytes",
-                      "updatedAt"
-                    ],
-                    "additionalProperties": false
-                  },
-                  "errorCode": {
-                    "type": "string"
-                  },
-                  "cancelRequested": {
-                    "type": "boolean"
-                  },
-                  "startedAt": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id",
-                  "key",
-                  "operation",
-                  "state",
-                  "cancelRequested"
-                ],
-                "additionalProperties": false
-              },
-              "duplicate": {
-                "type": "boolean"
+              "pages": {
+                "type": "integer"
               }
             },
             "required": [
-              "outcome",
-              "job",
-              "duplicate"
+              "kind",
+              "pages"
             ],
             "additionalProperties": false
           },
           {
-            "anyOf": [
-              {
-                "type": "object",
-                "properties": {
-                  "kind": {
-                    "const": "search"
-                  },
-                  "pages": {
-                    "type": "integer"
-                  }
-                },
-                "required": [
-                  "kind",
-                  "pages"
-                ],
-                "additionalProperties": false
-              },
-              {
-                "type": "object",
-                "properties": {
-                  "kind": {
-                    "const": "probe"
-                  },
-                  "id": {
-                    "type": "string"
-                  },
-                  "status": {
-                    "type": "string"
-                  },
-                  "code": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "kind",
-                  "id",
-                  "status",
-                  "code"
-                ],
-                "additionalProperties": false
-              }
-            ]
-          },
-          {
             "type": "object",
             "properties": {
-              "accepted": {
-                "type": "boolean",
-                "const": true
+              "kind": {
+                "const": "probe"
               },
-              "job": {
-                "type": "object",
-                "properties": {
-                  "outcome": {
-                    "type": "string",
-                    "enum": [
-                      "accepted",
-                      "existing",
-                      "busy"
-                    ]
-                  },
-                  "job": {
-                    "type": "object",
-                    "properties": {
-                      "id": {
-                        "type": "string"
-                      },
-                      "key": {
-                        "type": "string"
-                      },
-                      "operation": {
-                        "type": "string"
-                      },
-                      "sourceId": {
-                        "type": "string"
-                      },
-                      "state": {
-                        "type": "string",
-                        "enum": [
-                          "queued",
-                          "running",
-                          "paused",
-                          "succeeded",
-                          "failed",
-                          "canceled",
-                          "interrupted"
-                        ]
-                      },
-                      "progress": {
-                        "type": "object",
-                        "properties": {
-                          "phase": {
-                            "type": "string"
-                          },
-                          "done": {
-                            "type": "integer"
-                          },
-                          "total": {
-                            "type": "integer"
-                          },
-                          "bytes": {
-                            "type": "integer"
-                          },
-                          "totalBytes": {
-                            "type": "integer"
-                          },
-                          "item": {
-                            "type": "string",
-                            "writeOnly": true
-                          },
-                          "updatedAt": {
-                            "type": "string"
-                          }
-                        },
-                        "required": [
-                          "done",
-                          "total",
-                          "bytes",
-                          "totalBytes",
-                          "updatedAt"
-                        ],
-                        "additionalProperties": false
-                      },
-                      "errorCode": {
-                        "type": "string"
-                      },
-                      "cancelRequested": {
-                        "type": "boolean"
-                      },
-                      "startedAt": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "id",
-                      "key",
-                      "operation",
-                      "state",
-                      "cancelRequested"
-                    ],
-                    "additionalProperties": false
-                  },
-                  "duplicate": {
-                    "type": "boolean"
-                  }
-                },
-                "required": [
-                  "outcome",
-                  "job",
-                  "duplicate"
-                ],
-                "additionalProperties": false
+              "id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "code": {
+                "type": "string"
               }
             },
             "required": [
-              "accepted",
-              "job"
+              "kind",
+              "id",
+              "status",
+              "code"
             ],
             "additionalProperties": false
           }
@@ -4579,269 +4354,44 @@
         "additionalProperties": false
       },
       "outputSchema": {
-        "description": "Actual handler admission, completed SDK job result, or the fixed CLI no-wait wrapper; accepted never proves completion",
         "anyOf": [
           {
             "type": "object",
             "properties": {
-              "outcome": {
-                "type": "string",
-                "enum": [
-                  "accepted",
-                  "existing",
-                  "busy"
-                ]
+              "kind": {
+                "const": "search"
               },
-              "job": {
-                "type": "object",
-                "properties": {
-                  "id": {
-                    "type": "string"
-                  },
-                  "key": {
-                    "type": "string"
-                  },
-                  "operation": {
-                    "type": "string"
-                  },
-                  "sourceId": {
-                    "type": "string"
-                  },
-                  "state": {
-                    "type": "string",
-                    "enum": [
-                      "queued",
-                      "running",
-                      "paused",
-                      "succeeded",
-                      "failed",
-                      "canceled",
-                      "interrupted"
-                    ]
-                  },
-                  "progress": {
-                    "type": "object",
-                    "properties": {
-                      "phase": {
-                        "type": "string"
-                      },
-                      "done": {
-                        "type": "integer"
-                      },
-                      "total": {
-                        "type": "integer"
-                      },
-                      "bytes": {
-                        "type": "integer"
-                      },
-                      "totalBytes": {
-                        "type": "integer"
-                      },
-                      "item": {
-                        "type": "string",
-                        "writeOnly": true
-                      },
-                      "updatedAt": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "done",
-                      "total",
-                      "bytes",
-                      "totalBytes",
-                      "updatedAt"
-                    ],
-                    "additionalProperties": false
-                  },
-                  "errorCode": {
-                    "type": "string"
-                  },
-                  "cancelRequested": {
-                    "type": "boolean"
-                  },
-                  "startedAt": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id",
-                  "key",
-                  "operation",
-                  "state",
-                  "cancelRequested"
-                ],
-                "additionalProperties": false
-              },
-              "duplicate": {
-                "type": "boolean"
+              "pages": {
+                "type": "integer"
               }
             },
             "required": [
-              "outcome",
-              "job",
-              "duplicate"
+              "kind",
+              "pages"
             ],
             "additionalProperties": false
           },
           {
-            "anyOf": [
-              {
-                "type": "object",
-                "properties": {
-                  "kind": {
-                    "const": "search"
-                  },
-                  "pages": {
-                    "type": "integer"
-                  }
-                },
-                "required": [
-                  "kind",
-                  "pages"
-                ],
-                "additionalProperties": false
-              },
-              {
-                "type": "object",
-                "properties": {
-                  "kind": {
-                    "const": "probe"
-                  },
-                  "id": {
-                    "type": "string"
-                  },
-                  "status": {
-                    "type": "string"
-                  },
-                  "code": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "kind",
-                  "id",
-                  "status",
-                  "code"
-                ],
-                "additionalProperties": false
-              }
-            ]
-          },
-          {
             "type": "object",
             "properties": {
-              "accepted": {
-                "type": "boolean",
-                "const": true
+              "kind": {
+                "const": "probe"
               },
-              "job": {
-                "type": "object",
-                "properties": {
-                  "outcome": {
-                    "type": "string",
-                    "enum": [
-                      "accepted",
-                      "existing",
-                      "busy"
-                    ]
-                  },
-                  "job": {
-                    "type": "object",
-                    "properties": {
-                      "id": {
-                        "type": "string"
-                      },
-                      "key": {
-                        "type": "string"
-                      },
-                      "operation": {
-                        "type": "string"
-                      },
-                      "sourceId": {
-                        "type": "string"
-                      },
-                      "state": {
-                        "type": "string",
-                        "enum": [
-                          "queued",
-                          "running",
-                          "paused",
-                          "succeeded",
-                          "failed",
-                          "canceled",
-                          "interrupted"
-                        ]
-                      },
-                      "progress": {
-                        "type": "object",
-                        "properties": {
-                          "phase": {
-                            "type": "string"
-                          },
-                          "done": {
-                            "type": "integer"
-                          },
-                          "total": {
-                            "type": "integer"
-                          },
-                          "bytes": {
-                            "type": "integer"
-                          },
-                          "totalBytes": {
-                            "type": "integer"
-                          },
-                          "item": {
-                            "type": "string",
-                            "writeOnly": true
-                          },
-                          "updatedAt": {
-                            "type": "string"
-                          }
-                        },
-                        "required": [
-                          "done",
-                          "total",
-                          "bytes",
-                          "totalBytes",
-                          "updatedAt"
-                        ],
-                        "additionalProperties": false
-                      },
-                      "errorCode": {
-                        "type": "string"
-                      },
-                      "cancelRequested": {
-                        "type": "boolean"
-                      },
-                      "startedAt": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "id",
-                      "key",
-                      "operation",
-                      "state",
-                      "cancelRequested"
-                    ],
-                    "additionalProperties": false
-                  },
-                  "duplicate": {
-                    "type": "boolean"
-                  }
-                },
-                "required": [
-                  "outcome",
-                  "job",
-                  "duplicate"
-                ],
-                "additionalProperties": false
+              "id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "code": {
+                "type": "string"
               }
             },
             "required": [
-              "accepted",
-              "job"
+              "kind",
+              "id",
+              "status",
+              "code"
             ],
             "additionalProperties": false
           }

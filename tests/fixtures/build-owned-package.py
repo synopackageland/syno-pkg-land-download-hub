@@ -69,7 +69,7 @@ fs.writeFileSync('.cache/owned-package/dsm-package.yaml',YAML.stringify(m));
                     '-o', str(payload / 'bin' / 'engine'), './cmd/engine'],
                    cwd=OUT / 'backend', env=env, check=True)
     cli = ROOT / 'node_modules' / '.bin' / 'synopkgland'
-    for args in [['ctl', 'generate'], ['check', '--json'], ['build', '--json']]:
+    for args in [['generate'], ['check', '--json'], ['build', '--json']]:
         subprocess.run([str(cli), *args], cwd=OUT, check=True)
     spk = next((OUT / 'dist').glob('*.spk'))
     subprocess.run([str(cli), 'inspect', str(spk), '--json'], cwd=OUT, check=True)
