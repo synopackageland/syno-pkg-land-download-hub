@@ -6,7 +6,7 @@ from app_policy import verify_spk
 ROOT=Path(__file__).resolve().parent.parent
 cli=ROOT/'node_modules/.bin/synopkgland'
 def run(args):subprocess.run(args,cwd=ROOT,check=True)
-run([str(cli),'ctl','generate','--check','--json']);run([str(cli),'check','--json']);run([str(cli),'build','--json'])
+run([str(cli),'generate','--check','--json']);run([str(cli),'check','--json']);run([str(cli),'build','--json'])
 for arch in ('x86_64','aarch64'):
  p=ROOT/'dist'/f'{PACKAGE_ID}-{PACKAGE_VERSION}-{arch}.spk'
  verify_spk(p, PACKAGE_ID)

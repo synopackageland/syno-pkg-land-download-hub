@@ -5,6 +5,8 @@ import { resolve } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { prepareJSONProcess } from './prepared-json.ts';
 
+const appCli = resolve('node_modules/.bin/synopkglandapp');
+
 export const commands = JSON.parse(readFileSync(new URL('../../../generated/ctl.json', import.meta.url), 'utf8')).commands;
 
 export async function ctl(operation: string, input: unknown = {}, extra: string[] = [], packageId = 'SynoPkgGopeed'): Promise<any> {
@@ -12,11 +14,11 @@ export async function ctl(operation: string, input: unknown = {}, extra: string[
   if (!command) throw new Error(`Unregistered operation: ${operation}`);
   const host = process.env.E2E_CTL_HOST;
   if (!host) throw new Error('E2E_CTL_HOST must name an approved real NAS host');
-  const args = [resolve('node_modules/@synopackageland/cli/dist/bin.js'), 'ctl', packageId,
+  const args = [packageId,
     ...command.cli, '--host', host, '--input', '-', '--json',
     ...(command.effect === 'read' ? [] : ['--yes']), ...extra];
   const reply = await new Promise<any>((accept, reject) => {
-    const child = spawn(process.execPath, args, { stdio: ['pipe', 'pipe', 'pipe'] });
+    const child = spawn(appCli, args, { stdio: ['pipe', 'pipe', 'pipe'] });
     let out = '';
     // stderr can contain connection/account information; never copy it to reports.
     child.stdout.on('data', chunk => { out += chunk; });
@@ -38,8 +40,8 @@ export async function prepareSearchCancellation() {
   const host = process.env.E2E_CTL_HOST;
   if (!host) throw new Error('E2E_CTL_HOST must name an approved real NAS host');
   const operation = 'search.jobs.cancel', command = commands[operation];
-  const prepared = await prepareJSONProcess(input => [resolve('node_modules/@synopackageland/cli/dist/bin.js'),
-    'ctl', 'SynoPkgGopeed', ...command.cli, '--host', host, '--input', input, '--json', '--yes']);
+  const prepared = await prepareJSONProcess(appCli, input => [
+    'SynoPkgGopeed', ...command.cli, '--host', host, '--input', input, '--json', '--yes']);
   return {
     async cancel(id: string) {
       const reply = await prepared.send({ id });

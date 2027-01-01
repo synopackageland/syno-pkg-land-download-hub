@@ -7,11 +7,11 @@ import { observe } from './work-poll.ts';
 // The CLI opens its input after real authentication/discovery. A private FIFO
 // provides a readiness handshake before admitting a short-lived cancel target.
 // No command, transport, descriptor or executor is replaced.
-export async function prepareJSONProcess(args: (inputFile: string) => string[]) {
+export async function prepareJSONProcess(executable: string, args: (inputFile: string) => string[]) {
   const dir = mkdtempSync(join(tmpdir(), 'download-hub-ctl-input-'));
   const input = join(dir, 'input');
   execFileSync('mkfifo', ['-m', '600', input]);
-  const child = spawn(process.execPath, args(input), { stdio: ['ignore', 'pipe', 'pipe'] });
+  const child = spawn(executable, args(input), { stdio: ['ignore', 'pipe', 'pipe'] });
   let out = '', spawnError: Error | undefined, fd: number | undefined;
   child.stdout.on('data', chunk => { out += chunk; });
   child.stderr.resume();

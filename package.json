@@ -17,14 +17,14 @@
     "e2e:smoke": "node --env-file-if-exists=.env node_modules/@synopackageland/cli/dist/e2e/dsm.js tunnel -- e2e run --config e2e.smoke.config.ts",
     "test:ctl": "node --test tests/ctl-*.test.ts tests/registry.test.ts",
     "test:ctl:browser": "node scripts/test-search-browser.mjs",
-    "ctl:generate": "synopkgland ctl generate",
-    "ctl:check": "synopkgland ctl generate --check"
+    "ctl:generate": "synopkgland generate",
+    "ctl:check": "synopkgland generate --check"
   },
   "devDependencies": {
     "@ai-sdk/openai": "4.0.91",
     "@e2e-dev/web": "0.14.0",
     "@synopackageland/app": "0.53.97",
-    "@synopackageland/cli": "~0.54.48",
+    "@synopackageland/cli": "~0.55.0",
     "@synopackageland/sdk": "0.53.97",
     "@synopackageland/templates": "0.44.6",
     "@types/node": "26.6.3",

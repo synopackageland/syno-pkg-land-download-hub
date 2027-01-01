@@ -173,7 +173,7 @@ redirect stripping and bytes-only torrent handoff.
 
 Search and source probes retain SDK admission, owner/UID checks, original IDs, status, result, pages and cancellation. Browser-assisted results use `search.browser.start {id,sourceId}` and `search.browser.deliver {id,token,url,html}`. Download-detail assistance uses `search.browser.download {resultId}` and one delivery containing `magnet`. `search.browser.cancel {id}` invalidates pending requests. These routes are authenticated and enforce the same owner even for administrators.
 
-`search.jobs.wait {id,timeout,browser}` is an observational ctl read (1–20 seconds). It merges accepted browser pages; challenged server pages carry `needs_browser` and a site URL. The browser page owns the RTO session. See [the browser contract](cloudflare-search.md).
+`search.jobs.wait {id,timeout,browser}` is a read-only App command (1–20 seconds). It merges accepted browser pages; challenged server pages carry `needs_browser` and a site URL. The browser page owns the RTO session. See [the browser contract](cloudflare-search.md).
 
 ## Categories
 
